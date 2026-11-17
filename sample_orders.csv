@@ -1,0 +1,25 @@
+order_id,customer_name,email,order_date,quantity,unit_price,status
+ORD-1001,Alice Johnson,alice.johnson@example.com,2026-01-05,2,19.99,delivered
+ORD-1002,Bob Smith,bob.smith@example.com,2026-01-12,1,249.50,shipped
+ORD-1003,Carla Gomez,carla.gomez@example.com,2026-02-03,5,8.75,delivered
+ORD-1004,Alice Johnson,alice.johnson@example.com,2026-02-14,3,34.00,pending
+ORD-1005,Dmitri Ivanov,dmitri.ivanov@example.com,2026-03-01,1,1200.00,delivered
+ORD-1006,Eun-ji Park,eunji.park@example.com,2026-03-09,4,15.25,cancelled
+ORD-1007,Farid Khan,farid.khan@example,2026-03-15,2,45.00,shipped
+ORD-1008,Grace Lee,grace.lee@example.com,2026-04-02,-3,12.00,delivered
+ORD-1009,Hector Ruiz,hector.ruiz@example.com,2026-04-10,2,abc,pending
+ORD-1010,Ines Silva,ines.silva@example.com,2026-13-45,1,59.99,shipped
+ORD-1003,Carla Gomez,carla.gomez@example.com,2026-04-20,2,8.75,delivered
+ORD-1012,Jamal Brown,jamal.brown@example.com,2026-05-05,1,89.90,refunded
+ORD-1013,,kim.nguyen@example.com,2026-05-11,2,22.50,on-hold
+ORD-1014,Liam O'Connor,liam.oconnor@example.com,2099-01-01,1,10.00,pending
+ORD-1015,Maya Patel,maya.patel@example.com,2026-06-18,6,7.20,delivered
+ORD-1016,Bob Smith,bob.smith@example.com,2026-07-07,2,99.99,delivered
+ORD-1017,Noah Kim,noah.kim@example.com,2026-07-21,1,19.999,shipped
+,Olivia Chen,olivia.chen@example.com,2026-08-02,1,30.00,pending
+ORD-1019,Pablo Diaz,pablo.diaz@example.com,2026-09-14,2.5,18.00,shipped
+ORD-1020,Quinn Taylor,quinn.taylor@example.com,2026-10-30,3,64.00,delivered
+ORD-1021,Rosa Alvarez,rosa.alvarez@example.com,2026-10-31,2,45.50,shipped
+ORD-1022,Sam Wilson,sam.wilson@example.com,2026-11-02,1,310.00,pending
+ORD-1023,alice johnson,alice.johnson@example.com,2026-11-08,1,75.25,delivered
+ORD-1024,Tara Singh,tara.singh@example.com,2026-11-10,4,12.00,CANCELLED
