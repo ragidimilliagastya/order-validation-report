@@ -7,7 +7,7 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable, Optional
 
-from models import (
+from .models import (
     EXTRA_KEY,
     VALID_STATUSES,
     FieldError,
@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 INTEGER_PATTERN = re.compile(r"^[+-]?\d+$")
-NUMBER_PATTERN = re.compile(r"^[+-]?\d+(\.\d+)?$")
+NUMBER_PATTERN = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
 CENT = Decimal("0.01")
 MISSING = "required value is missing"
 
@@ -82,13 +82,16 @@ def validate_quantity(raw: str) -> RuleResult:
 
 
 def validate_unit_price(raw: str) -> RuleResult:
-    """Unit price: required positive number with at most 2 decimal places."""
+    """Unit price: required positive decimal, optionally in exponent notation, at most 2 cents."""
     value = raw.strip()
     if not value:
         return None, MISSING
     if not NUMBER_PATTERN.match(value):
         return None, f"'{value}' is not a number"
-    amount = Decimal(value)
+    try:
+        amount = Decimal(value)
+    except InvalidOperation:
+        return None, f"'{value}' is not a number"
     if amount <= 0:
         return None, f"must be greater than zero, got {value}"
     try:

@@ -11,12 +11,12 @@ from decimal import Decimal
 from pathlib import Path
 from unittest import mock
 
-import loader
-import main as cli
-import reporter
-import summarizer
-import validator
-from models import RawRecord
+from order_validation import loader
+from order_validation import main as cli
+from order_validation import reporter
+from order_validation import summarizer
+from order_validation import validator
+from order_validation.models import RawRecord
 
 TODAY = date(2026, 11, 16)
 SAMPLE = Path(__file__).parent / "sample_orders.csv"
@@ -71,10 +71,15 @@ class ValidatorTests(QuietLogsMixin, unittest.TestCase):
             self.assertEqual(error_fields(quantity=bad), {"quantity"}, bad)
 
     def test_price_rules(self):
-        for bad in ("", "abc", "0", "-5", "19.999", "$5", "1e3"):
+        for bad in ("", "abc", "0", "-5", "19.999", "$5", "1e-3", "1e999999"):
             self.assertEqual(error_fields(unit_price=bad), {"unit_price"}, bad)
-        for good in ("10", "10.5", "10.50", "0.01"):
+        for good in ("10", "10.5", "10.50", "0.01", "1e3", "1.25E+2"):
             self.assertEqual(error_fields(unit_price=good), set(), good)
+
+    def test_scientific_notation_price_is_exact_decimal(self):
+        order, errors = validator.validate_record(make_record(unit_price="1e3"), TODAY)
+        self.assertEqual(errors, [])
+        self.assertEqual(order.unit_price, Decimal("1E+3"))
 
     def test_status_rules(self):
         self.assertEqual(error_fields(status="refunded"), {"status"})
@@ -97,7 +102,7 @@ class ValidatorTests(QuietLogsMixin, unittest.TestCase):
         self.assertIn("first seen on row 1", bad.errors[0].message)
 
     def test_unexpected_exception_does_not_crash_run(self):
-        with mock.patch("validator.validate_record", side_effect=RuntimeError("boom")):
+        with mock.patch("order_validation.validator.validate_record", side_effect=RuntimeError("boom")):
             result = validator.validate_all([make_record(1), make_record(2, order_id="B")], TODAY)
         self.assertEqual(len(result.invalid_records), 2)
         self.assertEqual(result.invalid_records[0].errors[0].field, "record")
@@ -247,6 +252,17 @@ class ReporterAndCliTests(QuietLogsMixin, unittest.TestCase):
 
     def test_bad_input_returns_nonzero_exit_code(self):
         self.assertEqual(self.run_cli(str(self.out / "missing.csv"), "--output-dir", str(self.out))[0], 1)
+
+    def test_strict_mode_returns_nonzero_for_invalid_records_after_writing_reports(self):
+        code, stdout = self.run_cli(str(SAMPLE), "--output-dir", str(self.out), "--strict")
+        self.assertEqual(code, cli.EXIT_INVALID_RECORDS)
+        self.assertIn("13 valid", stdout)
+        self.assertTrue((self.out / "report.txt").exists())
+        self.assertTrue((self.out / "rejected_records.csv").exists())
+
+    def test_default_mode_keeps_success_exit_for_invalid_records(self):
+        code, _ = self.run_cli(str(SAMPLE), "--output-dir", str(self.out))
+        self.assertEqual(code, cli.EXIT_OK)
 
     def test_unwritable_output_dir_returns_nonzero(self):
         blocker = self.out.parent

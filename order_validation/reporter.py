@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, Sequence
 
-from models import FIELDS, InvalidRecord, ValidationResult
+from .models import FIELDS, InvalidRecord, ValidationResult
 
 REPORT_TITLE = "Order Validation Report"
 FORMATS = ("txt", "md", "json")

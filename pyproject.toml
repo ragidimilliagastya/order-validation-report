@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "order-validation-report"
+version = "1.1.0"
+description = "Dependency-free CSV and JSON order validation CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+order-report = "order_validation.main:main"
+
+[tool.setuptools]
+packages = ["order_validation"]

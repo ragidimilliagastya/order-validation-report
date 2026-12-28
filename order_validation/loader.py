@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 from typing import Any, Callable
 
-from models import EXTRA_KEY, FIELDS, RawRecord
+from .models import EXTRA_KEY, FIELDS, RawRecord
 
 log = logging.getLogger(__name__)
 
